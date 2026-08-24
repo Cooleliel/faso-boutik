@@ -1,0 +1,146 @@
+[
+  {
+    "id": "pagne-faso-dan-fani",
+    "name": "Pagne Faso Dan Fani",
+    "category": "textile",
+    "price": 15000,
+    "description": "Pagne tissé main en coton, aux rayures traditionnelles. Le tissu emblématique du Burkina Faso, porté fièrement lors des grandes occasions.",
+    "emoji": "🧵"
+  },
+  {
+    "id": "echarpe-tissee",
+    "name": "Écharpe tissée",
+    "category": "textile",
+    "price": 6500,
+    "description": "Écharpe légère en coton filé et tissé localement, motifs géométriques bicolores.",
+    "emoji": "🧣"
+  },
+  {
+    "id": "boubou-brode",
+    "name": "Boubou brodé",
+    "category": "textile",
+    "price": 25000,
+    "description": "Grand boubou en bazin riche avec broderies artisanales au col et aux manches.",
+    "emoji": "👘"
+  },
+  {
+    "id": "sac-bogolan",
+    "name": "Sac en bogolan",
+    "category": "textile",
+    "price": 9000,
+    "description": "Sacoche en toile de bogolan teinte à l'argile fermentée, doublure coton et anse en cuir.",
+    "emoji": "👜"
+  },
+  {
+    "id": "chapeau-sapone",
+    "name": "Chapeau de Saponé",
+    "category": "chapeaux",
+    "price": 7500,
+    "description": "Le célèbre chapeau conique tressé de Saponé, en paille et lanières de cuir colorées. Symbole national porté des champs aux cérémonies.",
+    "emoji": "👒"
+  },
+  {
+    "id": "borsalino-feutre",
+    "name": "Borsalino en feutre",
+    "category": "chapeaux",
+    "price": 12000,
+    "description": "Chapeau borsalino en feutre souple, ruban gros-grain assorti. L'élégance des grands boulevards de Ouaga.",
+    "emoji": "🎩"
+  },
+  {
+    "id": "fedora-paille",
+    "name": "Fedora en paille",
+    "category": "chapeaux",
+    "price": 8000,
+    "description": "Fedora d'été en paille tressée fine, bord moyen, parfait contre le soleil du Sahel.",
+    "emoji": "👒"
+  },
+  {
+    "id": "casquette-brodee",
+    "name": "Casquette brodée",
+    "category": "chapeaux",
+    "price": 4500,
+    "description": "Casquette en coton épais avec broderie artisanale aux motifs traditionnels.",
+    "emoji": "🧢"
+  },
+  {
+    "id": "livre-tambours-aube",
+    "name": "Les Tambours de l'aube",
+    "category": "livres",
+    "price": 6000,
+    "description": "Roman de Wendlassida Kaboré. Une fresque familiale entre village et capitale, portée par la musique des veillées. 312 pages.",
+    "emoji": "📖"
+  },
+  {
+    "id": "livre-pistes-sahel",
+    "name": "Sur les pistes du Sahel",
+    "category": "livres",
+    "price": 7500,
+    "description": "Récit de voyage d'Aminata Zerbo. Carnets illustrés d'une traversée du pays, de Gorom-Gorom à Banfora. 248 pages.",
+    "emoji": "📚"
+  },
+  {
+    "id": "livre-contes-integres",
+    "name": "Contes du pays des hommes intègres",
+    "category": "livres",
+    "price": 5000,
+    "description": "Recueil de contes traditionnels collectés et adaptés pour tous les âges. Illustrations en bichromie. 180 pages.",
+    "emoji": "📕"
+  },
+  {
+    "id": "bronze-cavalier",
+    "name": "Bronze du cavalier",
+    "category": "deco",
+    "price": 35000,
+    "description": "Statuette en bronze à la cire perdue, réalisée par les fondeurs de Ouagadougou. Pièce unique numérotée, 25 cm.",
+    "emoji": "🗿"
+  },
+  {
+    "id": "masque-decoratif",
+    "name": "Masque décoratif",
+    "category": "deco",
+    "price": 18000,
+    "description": "Masque mural en bois sculpté et patiné, inspiré des traditions du plateau central. 40 cm.",
+    "emoji": "🎭"
+  },
+  {
+    "id": "calebasse-gravee",
+    "name": "Calebasse gravée",
+    "category": "deco",
+    "price": 3500,
+    "description": "Calebasse séchée et gravée de motifs pyrogravés, utilisable en coupe ou en décoration.",
+    "emoji": "🥣"
+  },
+  {
+    "id": "tenture-bogolan",
+    "name": "Tenture en bogolan",
+    "category": "deco",
+    "price": 14000,
+    "description": "Grande tenture murale en bogolan authentique, motifs symboliques teints à la main. 150 × 100 cm.",
+    "emoji": "🖼️"
+  },
+  {
+    "id": "beurre-karite",
+    "name": "Beurre de karité pur",
+    "category": "cosmetique",
+    "price": 2500,
+    "description": "Beurre de karité non raffiné, produit par une coopérative de femmes. Pot de 250 g, pressé à froid.",
+    "emoji": "🧴"
+  },
+  {
+    "id": "savon-noir",
+    "name": "Savon noir traditionnel",
+    "category": "cosmetique",
+    "price": 1500,
+    "description": "Savon noir artisanal à base de beurre de karité et de cendres végétales. Pain de 200 g.",
+    "emoji": "🧼"
+  },
+  {
+    "id": "huile-baobab",
+    "name": "Huile de baobab",
+    "category": "cosmetique",
+    "price": 4000,
+    "description": "Huile cosmétique extraite des graines de baobab, riche en vitamines. Flacon de 100 ml.",
+    "emoji": "🌳"
+  }
+]
