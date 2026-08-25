@@ -1,11 +1,12 @@
 import 'package:faso_boutik/features/catalog/domain/product.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
+//** Widget pour afficher l'image d'un produit */
 class ProductImage extends StatelessWidget {
-  ProductImage({
+  const ProductImage({
     super.key,
     required this.product,
+
     this.size = 64,
     this.borderRadius = 12,
   });
@@ -21,15 +22,27 @@ class ProductImage extends StatelessWidget {
       child: Image.asset(
         product.imagePath,
         width: size,
+
         height: size,
         fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => Container(
-          width: size,
-          height: size,
-          color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          alignment: Alignment.center,
-          child: Text(product.emoji, style: TextStyle(fontSize: size * 0.5)),
-        ),
+
+        errorBuilder:
+            (BuildContext context, Object error, StackTrace? stackTrace) {
+
+              return Container(
+                width: size,
+
+                height: size,
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+
+                alignment: Alignment.center,
+                child: Text(
+                  
+                  product.emoji,
+                  style: TextStyle(fontSize: size * 0.5),
+                ),
+              );
+            },
       ),
     );
   }

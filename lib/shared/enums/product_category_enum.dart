@@ -3,7 +3,7 @@ enum ProductCategory {
   chapeaux('chapeaux', 'Chapeaux'),
   livres('livres', 'Livres'),
   deco('deco', 'Déco & artisanat'),
-  cosmetique('comestique', 'Cosmétique');
+  cosmetique('cosmetique', 'Cosmétique');
 
   const ProductCategory(this.id, this.label);
 
