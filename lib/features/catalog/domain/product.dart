@@ -29,6 +29,8 @@ class Product {
     );
   }
 
+  String get imagePath => 'assets/images/products/$id.jpg';
+
   static String _readString(Map<String, dynamic> json, String key) {
     final Object? value = json[key];
     if (value is! String || value.isEmpty) {
