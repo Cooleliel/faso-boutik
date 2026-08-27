@@ -1,6 +1,8 @@
 import 'package:faso_boutik/features/catalog/domain/product.dart';
-import 'package:faso_boutik/features/catalog/presentation/providers/product_provider.dart';
+import 'package:faso_boutik/features/catalog/presentation/providers/filter_providers.dart';
+import 'package:faso_boutik/features/catalog/presentation/providers/product_providers.dart';
 import 'package:faso_boutik/features/catalog/presentation/widgets/product_card.dart';
+import 'package:faso_boutik/shared/enums/product_category_enum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,43 +12,115 @@ class CatalogScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AsyncValue<List<Product>> products = ref.watch(productsProvider);
+    final AsyncValue<List<Product>> products = ref.watch(
+      filteredProductsProvider,
+    );
+    final CatalogFilters filters = ref.watch(filtersProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Faso Boutik')),
-
-      body: products.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-
-        error: (Object error, StackTrace stackTrace) => Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.error_outline, size: 64),
-              const SizedBox(height: 16),
-
-              Text('Impossible de charger le catalogue de produits.'),
-              const SizedBox(height: 16),
-
-              FilledButton.icon(
-                onPressed: () => ref.invalidate(productsProvider),
-
-                icon: const Icon(Icons.refresh),
-                label: const Text('Réessayer'),
-              ),
-            ],
+      appBar: AppBar(
+        title: const Text('Faso Boutik'),
+        actions: <Widget>[
+          PopupMenuButton<ProductSort>(
+            tooltip: 'Trier',
+            icon: Icon(Icons.sort),
+            initialValue: filters.sort,
+            onSelected: (ProductSort sort) =>
+                ref.read(filtersProvider.notifier).setSort(sort),
+            itemBuilder: (BuildContext context) =>
+                <PopupMenuEntry<ProductSort>>[
+                  for (final ProductSort sort in ProductSort.values)
+                    PopupMenuItem<ProductSort>(
+                      value: sort,
+                      child: Text(sort.label),
+                    ),
+                ],
           ),
-        ),
-        data: (List<Product> products) {
-          return ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: products.length,
+        ],
+      ),
 
-            itemBuilder: (BuildContext context, int index) {
-              return ProductCard(product: products[index], onTap: () {});
-            },
-          );
-        },
+      body: Column(
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: SearchBar(
+              hintText: 'Rechercher un produit....',
+              leading: const Icon(Icons.search),
+              elevation: const WidgetStatePropertyAll<double>(1),
+              onChanged: (String query) =>
+                  ref.read(filtersProvider.notifier).setQuery(query),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: <Widget>[
+                  FilterChip(
+                    label: const Text('Toutes'),
+                    selected: filters.category == null,
+                    onSelected: (bool _) =>
+                        ref.read(filtersProvider.notifier).setCategory(null),
+                  ),
+                  for (final ProductCategory category
+                      in ProductCategory.values) ...<Widget>[
+                    const SizedBox(width: 8),
+                    FilterChip(
+                      label: Text(category.label),
+                      selected: filters.category == category,
+                      onSelected: (bool _) => ref
+                          .read(filtersProvider.notifier)
+                          .setCategory(
+                            filters.category == category ? null : category,
+                          ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: products.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+
+              error: (Object error, StackTrace stackTrace) => Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    const Icon(Icons.error_outline, size: 64),
+                    const SizedBox(height: 16),
+
+                    Text('Impossible de charger le catalogue de produits.'),
+                    const SizedBox(height: 16),
+
+                    FilledButton.icon(
+                      onPressed: () => ref.invalidate(productsProvider),
+
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Réessayer'),
+                    ),
+                  ],
+                ),
+              ),
+              data: (List<Product> filtered) {
+                return filtered.isEmpty
+                    ? Center(child: Text('Aucun produit ne correspond'))
+                    : ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: filtered.length,
+
+                        itemBuilder: (BuildContext context, int index) {
+                          return ProductCard(
+                            product: filtered[index],
+                            onTap: () {},
+                          );
+                        },
+                      );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
