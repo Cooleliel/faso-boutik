@@ -31,7 +31,10 @@ class ProductCard extends StatelessWidget {
 
           child: Row(
             children: [
-              ProductImage(product: product, size: 64),
+              Hero(
+                tag: 'product-${product.id}',
+                child: ProductImage(product: product, size: 64),
+              ),
               const SizedBox(width: 12),
 
               Expanded(

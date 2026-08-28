@@ -36,4 +36,19 @@ void main() {
     );
     expect(find.text('Pagne Faso Dan Fani'), findsOneWidget);
   });
+
+  testWidgets('Le tap sur une carte ouvre le détail avec le bon produit', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      appWithOverrides(repository: ProductRepository(delay: Duration.zero)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Beurre de karité pur'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('coopérative de femmes'), findsOneWidget);
+    expect(find.text('2 500 FCFA'), findsOneWidget);
+  });
 }

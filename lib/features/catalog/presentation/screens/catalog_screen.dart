@@ -1,3 +1,4 @@
+import 'package:faso_boutik/app/router/app_router.dart';
 import 'package:faso_boutik/features/catalog/domain/product.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/filter_providers.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/product_providers.dart';
@@ -5,6 +6,7 @@ import 'package:faso_boutik/features/catalog/presentation/widgets/product_card.d
 import 'package:faso_boutik/shared/enums/product_category_enum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 //** Écran principal du catalogue de produits */
 class CatalogScreen extends ConsumerWidget {
@@ -113,7 +115,12 @@ class CatalogScreen extends ConsumerWidget {
                         itemBuilder: (BuildContext context, int index) {
                           return ProductCard(
                             product: filtered[index],
-                            onTap: () {},
+                            onTap: () => context.pushNamed(
+                              RouteNames.product,
+                              pathParameters: <String, String>{
+                                'id': filtered[index].id,
+                              },
+                            ),
                           );
                         },
                       );

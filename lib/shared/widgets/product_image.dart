@@ -8,11 +8,13 @@ class ProductImage extends StatelessWidget {
     required this.product,
 
     this.size = 64,
+    this.height,
     this.borderRadius = 12,
   });
 
   final Product product;
   final double size;
+  final double? height;
   final double borderRadius;
 
   @override
@@ -23,23 +25,21 @@ class ProductImage extends StatelessWidget {
         product.imagePath,
         width: size,
 
-        height: size,
+        height: height ?? size,
         fit: BoxFit.cover,
 
         errorBuilder:
             (BuildContext context, Object error, StackTrace? stackTrace) {
-
               return Container(
                 width: size,
 
-                height: size,
+                height: height ?? size,
                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
 
                 alignment: Alignment.center,
                 child: Text(
-                  
                   product.emoji,
-                  style: TextStyle(fontSize: size * 0.5),
+                  style: TextStyle(fontSize: (height ?? size) * 0.4),
                 ),
               );
             },
