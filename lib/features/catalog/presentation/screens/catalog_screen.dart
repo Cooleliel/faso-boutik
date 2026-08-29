@@ -1,4 +1,5 @@
 import 'package:faso_boutik/app/router/app_router.dart';
+import 'package:faso_boutik/features/cart/presentation/providers/cart_providers.dart';
 import 'package:faso_boutik/features/catalog/domain/product.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/filter_providers.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/product_providers.dart';
@@ -23,6 +24,19 @@ class CatalogScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Faso Boutik'),
         actions: <Widget>[
+          Consumer(
+            builder: (BuildContext context, WidgetRef ref, Widget? _) {
+              final int count = ref.watch(cartCountProvider);
+              return IconButton(
+                onPressed: () => context.pushNamed(RouteNames.cart),
+                icon: Badge(
+                  isLabelVisible: count > 0,
+                  label: Text('$count'),
+                  child: const Icon(Icons.shopping_cart_outlined),
+                ),
+              );
+            },
+          ),
           PopupMenuButton<ProductSort>(
             tooltip: 'Trier',
             icon: Icon(Icons.sort),

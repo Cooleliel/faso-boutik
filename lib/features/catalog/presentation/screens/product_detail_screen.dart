@@ -1,3 +1,4 @@
+import 'package:faso_boutik/features/cart/presentation/providers/cart_providers.dart';
 import 'package:faso_boutik/features/catalog/domain/product.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/product_providers.dart';
 import 'package:faso_boutik/shared/widgets/product_image.dart';
@@ -34,13 +35,13 @@ class ProductDetailScreen extends ConsumerWidget {
   }
 }
 
-class _ProductDetailBody extends StatelessWidget {
+class _ProductDetailBody extends ConsumerWidget {
   const _ProductDetailBody({required this.product});
 
   final Product product;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final TextTheme text = Theme.of(context).textTheme;
     final ColorScheme colors = Theme.of(context).colorScheme;
 
@@ -88,6 +89,23 @@ class _ProductDetailBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(product.description, style: text.bodyMedium),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      ref.read(cartProvider.notifier).add(product);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('${product.name} ajouté au panier'),
+                          duration: const Duration(seconds: 1),
+                        ),
+                      );
+                    },
+                    label: const Text('Ajouter au panier'),
+                    icon: const Icon(Icons.add_shopping_cart),
+                  ),
+                ),
               ],
             ),
           ),

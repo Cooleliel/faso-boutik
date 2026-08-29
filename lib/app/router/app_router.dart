@@ -1,3 +1,4 @@
+import 'package:faso_boutik/features/cart/presentation/screens/cart_screen.dart';
 import 'package:faso_boutik/features/catalog/presentation/screens/catalog_screen.dart';
 import 'package:faso_boutik/features/catalog/presentation/screens/product_detail_screen.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:go_router/go_router.dart';
 abstract class RouteNames {
   static const String catalog = 'catalogue';
   static const String product = 'produit';
+  static const String cart = 'panier';
 }
 
 final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
@@ -23,6 +25,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         name: RouteNames.product,
         builder: (BuildContext context, GoRouterState state) =>
             ProductDetailScreen(productId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/cart',
+        name: RouteNames.cart,
+        builder: (BuildContext context, GoRouterState state) => CartScreen(),
       ),
     ],
   );
