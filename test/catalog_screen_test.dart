@@ -1,6 +1,8 @@
 import 'package:faso_boutik/app/app.dart';
 import 'package:faso_boutik/features/catalog/data/product_repository.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/product_providers.dart';
+import 'package:faso_boutik/features/favorites/data/favorites_repository.dart';
+import 'package:faso_boutik/features/favorites/presentation/providers/favorites_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -11,6 +13,11 @@ void main() {
     return ProviderScope(
       overrides: <Override>[
         productRepositoryProvider.overrideWithValue(repository),
+        // Les tests ne passent pas par main() : on fournit l'implémentation
+        // mémoire — exactement le rôle pour lequel elle a été écrite.
+        favoritesRepositoryProvider.overrideWithValue(
+          InMemoryFavoritesRepository(),
+        ),
       ],
       child: const FasoBoutikApp(),
     );
@@ -36,22 +43,4 @@ void main() {
     );
     expect(find.text('Pagne Faso Dan Fani'), findsOneWidget);
   });
-
-  /**testWidgets('Le tap sur une carte ouvre le détail avec le bon produit', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(
-      appWithOverrides(repository: ProductRepository(delay: Duration.zero)),
-    );
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Beurre de karité pur'));
-
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 600));
-
-    expect(find.textContaining('coopérative de femmes'), findsOneWidget);
-    expect(find.text('2 500 FCFA'), findsOneWidget);
-  }); **/
 }

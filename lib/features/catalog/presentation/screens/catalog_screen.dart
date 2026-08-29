@@ -4,6 +4,7 @@ import 'package:faso_boutik/features/catalog/domain/product.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/filter_providers.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/product_providers.dart';
 import 'package:faso_boutik/features/catalog/presentation/widgets/product_card.dart';
+import 'package:faso_boutik/features/favorites/presentation/widgets/favorite_button.dart';
 import 'package:faso_boutik/shared/enums/product_category_enum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,6 +25,11 @@ class CatalogScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Faso Boutik'),
         actions: <Widget>[
+          IconButton(
+            tooltip: 'Favoris',
+            icon: Icon(Icons.favorite_outline),
+            onPressed: () => context.pushNamed(RouteNames.favorites),
+          ),
           Consumer(
             builder: (BuildContext context, WidgetRef ref, Widget? _) {
               final int count = ref.watch(cartCountProvider);
@@ -129,6 +135,9 @@ class CatalogScreen extends ConsumerWidget {
                         itemBuilder: (BuildContext context, int index) {
                           return ProductCard(
                             product: filtered[index],
+                            trailing: FavoriteButton(
+                              productId: filtered[index].id,
+                            ),
                             onTap: () => context.pushNamed(
                               RouteNames.product,
                               pathParameters: <String, String>{

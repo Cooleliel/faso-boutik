@@ -1,6 +1,7 @@
 import 'package:faso_boutik/features/cart/presentation/providers/cart_providers.dart';
 import 'package:faso_boutik/features/catalog/domain/product.dart';
 import 'package:faso_boutik/features/catalog/presentation/providers/product_providers.dart';
+import 'package:faso_boutik/features/favorites/presentation/widgets/favorite_button.dart';
 import 'package:faso_boutik/shared/widgets/product_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +18,10 @@ class ProductDetailScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(productAsync.value?.name ?? 'Détail')),
+      appBar: AppBar(
+        title: Text(productAsync.value?.name ?? 'Détail'),
+        actions: <Widget>[FavoriteButton(productId: productId)],
+      ),
       body: productAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (Object error, StackTrace stackTrace) =>
